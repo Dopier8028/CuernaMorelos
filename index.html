@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrimonio Morelos — Museo Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PATRIMONIO MORELOS — SISTEMA DE DISEÑO
+   Paleta: Azul Colonial · Verde Tepoztlán · Terracota · Hueso
+   Tipografía: Playfair Display (títulos) + DM Sans (cuerpo)
+============================================================ */
+:root {
+  /* Paleta principal */
+  --colonial:    #001E3C;        /* azul noche colonial */
+  --colonial-60: #002D5A;        /* variante media */
+  --colonial-10: #E8EEF6;        /* azul muy claro */
+  --verde:       #1E5C3A;        /* verde selva morelense */
+  --verde-mid:   #2D7A50;
+  --verde-lite:  #E2EFE8;
+  --terracota:   #B34D2A;        /* acento cálido — azulejo / barro */
+  --hueso:       #F7F4EE;        /* fondo cálido, no frío */
+  --paper:       #FEFDFA;        /* blanco cálido */
+  --ink:         #18202A;        /* texto oscuro */
+  --ink-60:      #4A5568;
+  --ink-30:      #8896A5;
+  --rule:        #DDD8CE;        /* líneas divisoras */
+
+  /* Sombras */
+  --shadow-xs:   0 1px 3px rgba(0,30,60,0.07);
+  --shadow-sm:   0 2px 8px rgba(0,30,60,0.09);
+  --shadow-md:   0 6px 24px rgba(0,30,60,0.13);
+  --shadow-lg:   0 16px 56px rgba(0,30,60,0.18);
+
+  /* Tipografía */
+  --serif:  'Playfair Display', 'Georgia', serif;
+  --sans:   'DM Sans', system-ui, sans-serif;
+
+  /* Espaciado y forma */
+  --r:     0px;          /* sin radio — estética de archivo */
+  --r-sm:  2px;
+  --ease:  0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --px:    clamp(1.25rem, 5vw, 3rem);
+}
+
+/* ============================================================ RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================================ SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--hueso); }
+::-webkit-scrollbar-thumb { background: var(--colonial); }
+
+/* ============================================================ READING PROGRESS */
+.reading-progress {
+  position: fixed; top: 0; left: 0; z-index: 2100;
+  height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--terracota), var(--verde));
+  transition: width 0.1s linear;
+}
+
+/* ============================================================ HEADER */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--colonial);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06), var(--shadow-sm);
+}
+/* línea inferior decorativa en terracota */
+.site-header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--terracota) 0%, var(--verde) 50%, var(--terracota) 100%);
+}
+
+.nav-inner {
+  max-width: 1360px; margin: 0 auto;
+  display: flex; align-items: center; gap: 2rem;
+  height: 62px;
+  padding: 0 var(--px);
+}
+.nav-logo-block { display: flex; align-items: center; gap: 0.875rem; flex-shrink: 0; }
+.nav-escudo {
+  width: 34px; height: 34px;
+  background: var(--terracota);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.nav-logo {
+  font-family: var(--sans);
+  font-size: 0.875rem; font-weight: 600;
+  color: var(--paper); letter-spacing: 0.05em; text-transform: uppercase;
+}
+.nav-logo span {
+  display: block;
+  font-size: 0.65rem; font-weight: 400;
+  color: rgba(255,255,255,0.42);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 0;
+  list-style: none; margin-left: auto;
+}
+.nav-links a {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  transition: color var(--ease);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0.9rem; right: 0.9rem;
+  height: 1px; background: var(--terracota);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--ease);
+}
+.nav-links a:hover { color: var(--paper); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-controls { display: flex; align-items: center; gap: 0.75rem; margin-left: 1.5rem; }
+.search-bar { position: relative; }
+.search-input {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 0.4rem 1rem 0.4rem 2.2rem;
+  font-size: 0.75rem; color: var(--paper);
+  font-family: var(--sans); width: 185px;
+  transition: var(--ease);
+  letter-spacing: 0.01em;
+}
+.search-input::placeholder { color: rgba(255,255,255,0.35); }
+.search-input:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.3);
+  width: 230px;
+  background: rgba(255,255,255,0.11);
+}
+.search-icon {
+  position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%);
+  font-size: 0.75rem; pointer-events: none; color: rgba(255,255,255,0.4);
+}
+
+/* ============================================================ HERO — imagen limpia sin texto encima */
+.hero {
+  position: relative;
+  height: calc(100vh - 62px);
+  margin-top: 62px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  background-color: var(--colonial);
+  transition: transform 0.1s linear;
+}
+/* viñeta perimetral muy sutil — no afecta el centro */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,10,25,0.32) 100%);
+}
+
+/* cue de scroll en la esquina — lo único sobre la imagen */
+.hero-scroll-cue {
+  position: absolute; right: var(--px); bottom: 2.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.5); font-size: 0.6rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; z-index: 2;
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.5));
+  animation: scrollPulse 2.4s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ============================================================ HERO INTRO — texto DEBAJO de la imagen */
+.hero-intro {
+  background: var(--colonial);
+  padding: clamp(2.75rem, 5vw, 4.5rem) var(--px);
+}
+.hero-intro-inner {
+  max-width: 1360px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: end;
+}
+@media(max-width:768px) {
+  .hero-intro-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.hero-eyebrow-line { width: 28px; height: 1px; background: var(--terracota); }
+.hero-badge {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700; line-height: 1.06;
+  color: var(--paper);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+.hero-title .accent { color: var(--terracota); font-style: italic; font-weight: 400; }
+.hero-subtitle {
+  font-size: clamp(0.88rem, 1.5vw, 0.98rem);
+  color: rgba(255,255,255,0.5);
+  max-width: 480px; line-height: 1.8;
+  margin-bottom: 2rem; font-weight: 300;
+}
+.hero-actions { display: flex; gap: 0.875rem; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--terracota); color: var(--paper);
+  padding: 0.75rem 1.75rem;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  transition: background var(--ease), transform var(--ease);
+}
+.btn-primary:hover { background: #c9582f; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.7);
+  padding: 0.75rem 1.75rem;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  transition: var(--ease);
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); color: var(--paper); }
+
+/* estadísticas a la derecha */
+.hero-stats {
+  display: flex; flex-direction: column; gap: 1.75rem;
+  border-left: 1px solid rgba(255,255,255,0.1);
+  padding-left: 2.5rem;
+  min-width: 165px;
+}
+.hero-stat-num {
+  font-family: var(--serif); font-size: 2rem; font-weight: 700;
+  color: var(--paper); line-height: 1;
+  display: block; margin-bottom: 0.2rem; letter-spacing: -0.02em;
+}
+.hero-stat-label {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+@media(max-width:768px) {
+  .hero-stats {
+    flex-direction: row; border-left: none; padding-left: 0;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;
+  }
+}
+
+/* ============================================================ SECTION BASE */
+.section { padding: clamp(4rem, 7vw, 6.5rem) var(--px); }
+.section-inner { max-width: 1360px; margin: 0 auto; }
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--terracota); margin-bottom: 0.65rem;
+}
+.section-label::before { content: ''; width: 20px; height: 1px; background: var(--terracota); }
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 700; line-height: 1.18;
+  color: var(--colonial);
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.01em;
+}
+.section-desc {
+  font-size: 0.95rem; color: var(--ink-60);
+  max-width: 500px; line-height: 1.72;
+  font-weight: 300;
+}
+.section-head-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 2rem; margin-bottom: 2.75rem; flex-wrap: wrap;
+}
+
+/* ============================================================ DIVIDER COLONIAL */
+.oxford-divider {
+  width: 100%; height: 1px;
+  background: var(--rule);
+}
+/* barra de categoría entre secciones */
+.oxford-bar {
+  background: var(--colonial);
+  padding: 0.875rem var(--px);
+  border-top: 2px solid var(--terracota);
+}
+.oxford-bar-inner {
+  max-width: 1360px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.oxford-bar-label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  display: flex; align-items: center; gap: 0.65rem;
+}
+.oxford-bar-label::before {
+  content: ''; width: 6px; height: 6px; background: var(--terracota);
+  transform: rotate(45deg);  /* rombo — guiño al azulejo talavera */
+}
+
+/* ============================================================ COLLAGE */
+.collage-section { background: var(--hueso); border-top: 1px solid var(--rule); }
+
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 168px;
+  gap: 4px;
+}
+.collage-grid .c-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.collage-grid .c-item:nth-child(5) { grid-column: span 2; }
+.collage-grid .c-item:nth-child(9) { grid-column: span 2; grid-row: span 2; }
+
+.c-item {
+  overflow: hidden; position: relative; cursor: pointer;
+  background: var(--colonial-10);
+}
+.c-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.c-item:hover img { transform: scale(1.07); }
+/* overlay sutil al hover */
+.c-item::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(0,15,35,0.0);
+  transition: background var(--ease);
+}
+.c-item:hover::after { background: rgba(0,15,35,0.18); }
+.c-item .c-badge {
+  position: absolute; bottom: 0.6rem; left: 0.6rem; z-index: 2;
+  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.15rem 0.6rem;
+  background: var(--colonial); color: rgba(255,255,255,0.88);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity var(--ease), transform var(--ease);
+}
+.c-item:hover .c-badge { opacity: 1; transform: translateY(0); }
+
+/* masonry expandido */
+.collage-expanded { display: none; margin-top: 4px; }
+.all-masonry { columns: 5; column-gap: 4px; }
+.masonry-item {
+  break-inside: avoid; margin-bottom: 4px;
+  overflow: hidden; cursor: pointer; position: relative;
+}
+.masonry-item img { width: 100%; display: block; transition: transform 0.4s ease; }
+.masonry-item:hover img { transform: scale(1.05); }
+.masonry-item .c-badge {
+  position: absolute; bottom: 0.45rem; left: 0.45rem; z-index: 2;
+  font-size: 0.55rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.12rem 0.5rem;
+  background: var(--colonial); color: rgba(255,255,255,0.88);
+  opacity: 0; transition: opacity var(--ease);
+}
+.masonry-item:hover .c-badge { opacity: 1; }
+
+@media(max-width:1100px) { .all-masonry { columns: 4; } }
+@media(max-width:800px) { .all-masonry { columns: 3; } }
+@media(max-width:500px) { .all-masonry { columns: 2; } }
+
+.ver-mas-wrap { text-align: center; margin-top: 2rem; }
+.btn-ver-mas {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 2rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--colonial); border: 1px solid var(--colonial);
+  transition: var(--ease);
+}
+.btn-ver-mas:hover { background: var(--colonial); color: var(--paper); }
+.btn-ver-mas .arrow { display: inline-block; transition: transform 0.3s ease; }
+.btn-ver-mas.expanded .arrow { transform: rotate(180deg); }
+
+@media(max-width:900px) {
+  .collage-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 136px; }
+  .collage-grid .c-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+  .collage-grid .c-item:nth-child(5) { grid-column: span 1; }
+  .collage-grid .c-item:nth-child(9) { grid-column: span 1; grid-row: span 1; }
+}
+@media(max-width:600px) {
+  .collage-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 116px; }
+}
+
+/* ============================================================ STATS */
+.stats-section { background: var(--colonial); position: relative; overflow: hidden; }
+/* patrón de fondo — azulejo geométrico abstracto */
+.stats-section::before {
+  content: '';
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1px, transparent 0, transparent 50%);
+  background-size: 20px 20px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  position: relative; z-index: 1;
+}
+.stat-item {
+  padding: 2.75rem 2rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+  position: relative;
+}
+.stat-item::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 2px; background: var(--terracota);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--serif);
+  font-size: 3rem; font-weight: 700;
+  color: var(--paper); line-height: 1;
+  display: block; margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.stat-unit { font-size: 1.4rem; opacity: 0.4; }
+.stat-label {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+@media(max-width:600px) {
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+
+/* ============================================================ FILTROS */
+.filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0; }
+.filter-btn {
+  padding: 0.42rem 1.1rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-60); background: var(--paper);
+  border: 1px solid var(--rule);
+  transition: var(--ease);
+}
+.filter-btn:hover { border-color: var(--colonial); color: var(--colonial); }
+.filter-btn.active { background: var(--colonial); color: var(--paper); border-color: var(--colonial); }
+
+/* ============================================================ ESTANDARTE */
+.estandarte-divider {
+  width: 100vw; position: relative; left: 50%; right: 50%;
+  margin-left: -50vw; margin-right: -50vw;
+  margin-top: 4.5rem; margin-bottom: 4rem;
+  overflow: hidden;
+  /* borde superior e inferior en terracota */
+  border-top: 3px solid var(--terracota);
+  border-bottom: 3px solid var(--terracota);
+}
+/* SIN desvanecimiento — imagen completa y nítida */
+.estandarte-top-bar, .estandarte-bottom-bar { display: none; }
+
+.estandarte-img {
+  width: 100%;
+  height: clamp(240px, 30vw, 480px);  /* más alto = más presencia */
+  object-fit: cover; object-position: center;
+  display: block;
+  filter: saturate(0.88) brightness(0.92);
+  transition: transform 12s ease;
+}
+.estandarte-divider:hover .estandarte-img { transform: scale(1.02); }
+
+/* overlay gradiente lateral izquierdo — da espacio a la etiqueta sin tapar la foto */
+.estandarte-divider::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(0,15,35,0.82) 0%,
+    rgba(0,15,35,0.55) 28%,
+    transparent 55%
+  );
+}
+
+/* etiqueta de categoría — elegante, integrada */
+.estandarte-cat-label {
+  position: absolute; top: 50%; left: var(--px);
+  transform: translateY(-50%);
+  z-index: 4;
+  color: var(--paper);
+  max-width: 420px;
+}
+.estandarte-cat-label .cat-eyebrow {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.estandarte-cat-label .cat-line {
+  width: 24px; height: 1px; background: var(--terracota);
+}
+.estandarte-cat-label .cat-sub {
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.estandarte-cat-label .cat-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700; line-height: 1.1;
+  color: var(--paper); letter-spacing: -0.01em;
+}
+.estandarte-cat-label .cat-desc {
+  margin-top: 0.5rem;
+  font-size: 0.82rem; color: rgba(255,255,255,0.55);
+  font-weight: 300; line-height: 1.55;
+}
+
+/* ============================================================ TARJETAS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.site-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  position: relative;
+}
+/* línea top con color de categoría */
+.site-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--colonial);
+  transition: background var(--ease);
+}
+.site-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.site-card:hover::before { background: var(--terracota); }
+
+.card-media { position: relative; height: 210px; overflow: hidden; background: var(--colonial-10); }
+.card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+.site-card:hover .card-img { transform: scale(1.06); }
+/* overlay suave al hover */
+.card-media::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(0,15,35,0);
+  transition: background var(--ease);
+}
+.site-card:hover .card-media::after { background: rgba(0,15,35,0.12); }
+
+.card-era {
+  position: absolute; top: 0; left: 0;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  color: var(--paper); background: var(--colonial);
+}
+.card-count {
+  position: absolute; bottom: 0.65rem; right: 0.65rem;
+  font-size: 0.65rem; font-weight: 500;
+  padding: 0.18rem 0.6rem;
+  background: rgba(0,0,0,0.6); color: #fff;
+  display: flex; align-items: center; gap: 0.3rem;
+}
+
+.card-body { padding: 1.25rem 1.4rem 0.75rem; }
+.card-cat {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--terracota); margin-bottom: 0.4rem;
+}
+.card-name {
+  font-family: var(--serif);
+  font-size: 1.1rem; font-weight: 600; line-height: 1.3;
+  color: var(--colonial);
+}
+
+.card-footer {
+  padding: 0.9rem 1.4rem;
+  border-top: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+}
+.card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.card-tag {
+  font-size: 0.6rem; padding: 0.14rem 0.55rem;
+  border: 1px solid var(--rule); color: var(--ink-30);
+  transition: var(--ease);
+}
+.site-card:hover .card-tag { border-color: var(--colonial-10); color: var(--ink-60); }
+.btn-more {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--colonial);
+  padding: 0.38rem 0.9rem;
+  border: 1px solid var(--colonial);
+  transition: var(--ease); flex-shrink: 0;
+}
+.btn-more:hover { background: var(--colonial); color: var(--paper); }
+
+/* ============================================================ MAPA */
+.map-section { background: var(--hueso); border-top: 1px solid var(--rule); }
+.map-placeholder {
+  width: 100%; height: 380px;
+  background: var(--colonial-10);
+  border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.map-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(var(--colonial) 1px, transparent 1px),
+    linear-gradient(90deg, var(--colonial) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ============================================================ FOOTER */
+.site-footer {
+  background: var(--colonial);
+  padding: 2.5rem var(--px);
+  border-top: 2px solid var(--terracota);
+}
+.footer-inner {
+  max-width: 1360px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 1.5rem;
+  align-items: center; justify-content: space-between;
+}
+.footer-brand {
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--paper);
+}
+.footer-copy { font-size: 0.68rem; color: rgba(255,255,255,0.35); }
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-links a {
+  font-size: 0.7rem; color: rgba(255,255,255,0.42);
+  letter-spacing: 0.05em; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--paper); }
+
+/* ============================================================ MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,10,28,0.97);
+  display: none; flex-direction: column;
+  opacity: 0; transition: opacity 0.3s ease;
+  overflow-y: auto;
+}
+.modal-overlay.open { display: flex; opacity: 1; }
+
+.modal-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  background: var(--colonial);
+  border-bottom: 2px solid var(--terracota);
+}
+.modal-close {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--paper);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  transition: var(--ease); margin-left: auto;
+}
+.modal-close:hover { background: var(--terracota); border-color: var(--terracota); }
+.modal-title-block { flex: 1; }
+.modal-site-name {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+  color: var(--paper); letter-spacing: -0.01em;
+}
+.modal-site-sub { font-size: 0.7rem; color: rgba(255,255,255,0.42); margin-top: 0.2rem; letter-spacing: 0.04em; }
+
+.modal-body {
+  padding: 2.25rem clamp(1rem, 4vw, 3.5rem);
+  max-width: 1200px; margin: 0 auto; width: 100%;
+}
+.modal-info-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1px; margin-bottom: 2.25rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+}
+.info-pill {
+  padding: 0.9rem 1.1rem;
+  background: rgba(0,15,40,0.4);
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.info-pill:last-child { border-right: none; }
+.info-pill-label {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--terracota); margin-bottom: 0.3rem;
+}
+.info-pill-value {
+  font-family: var(--serif); font-size: 0.92rem; color: rgba(255,255,255,0.88);
+}
+
+.modal-content-tabs { display: flex; gap: 0; margin-bottom: 1.75rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.content-tab {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45); background: transparent;
+  border: none; border-bottom: 2px solid transparent;
+  transition: var(--ease); margin-bottom: -1px;
+}
+.content-tab:hover { color: rgba(255,255,255,0.8); }
+.content-tab.active { color: var(--paper); border-bottom-color: var(--terracota); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.rich-text h3 {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  margin: 1.75rem 0 0.5rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.rich-text h3::before { content: ''; width: 3px; height: 1em; background: var(--terracota); flex-shrink: 0; }
+.rich-text h3:first-child { margin-top: 0; }
+.rich-text p {
+  font-family: var(--serif); font-size: 0.98rem; line-height: 1.8;
+  color: rgba(255,255,255,0.65); margin-bottom: 0.9rem; font-weight: 400;
+}
+.rich-text ul { list-style: none; margin: 0.5rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.rich-text li {
+  font-family: var(--serif); font-size: 0.93rem;
+  color: rgba(255,255,255,0.62); padding-left: 1.25rem; position: relative;
+}
+.rich-text li::before {
+  content: '';
+  position: absolute; left: 0; top: 0.55em;
+  width: 5px; height: 5px; background: var(--terracota);
+  transform: rotate(45deg);
+}
+
+/* timeline */
+.timeline { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 0.45rem; top: 0.5rem; bottom: 0.5rem;
+  width: 1px; background: rgba(255,255,255,0.1);
+}
+.timeline-item { position: relative; padding: 0 0 1.35rem 1.5rem; }
+.timeline-dot {
+  position: absolute; left: -1.55rem; top: 0.3rem;
+  width: 9px; height: 9px; background: var(--terracota);
+  transform: rotate(45deg);
+}
+.timeline-year {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+  color: var(--terracota); margin-bottom: 0.25rem;
+}
+.timeline-text { font-family: var(--serif); font-size: 0.88rem; color: rgba(255,255,255,0.56); }
+
+/* galería en el modal */
+.gallery-section { margin-top: 2.75rem; }
+.gallery-title {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 1.1rem;
+  display: flex; align-items: center; gap: 0.875rem;
+}
+.gallery-title::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+.masonry-grid { columns: 3; column-gap: 4px; }
+.masonry-grid-item {
+  break-inside: avoid; margin-bottom: 4px;
+  overflow: hidden; cursor: pointer;
+}
+.masonry-grid-item img { width: 100%; display: block; transition: transform 0.4s ease; }
+.masonry-grid-item:hover img { transform: scale(1.05); }
+@media(max-width:900px) { .masonry-grid { columns: 2; } }
+@media(max-width:500px) { .masonry-grid { columns: 1; } }
+
+/* ============================================================ LIGHTBOX */
+.lightbox {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.98);
+  display: none; align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-img { max-width: 92vw; max-height: 92vh; object-fit: contain; }
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: var(--ease);
+}
+.lightbox-nav:hover { background: var(--terracota); border-color: var(--terracota); color: var(--paper); }
+.lightbox-prev { left: 1.5rem; }
+.lightbox-next { right: 1.5rem; }
+.lightbox-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.05); transition: var(--ease);
+}
+.lightbox-close:hover { background: var(--terracota); color: var(--paper); }
+.lightbox-counter {
+  position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  font-size: 0.7rem; color: rgba(255,255,255,0.45);
+  padding: 0.3rem 1rem; background: rgba(0,0,0,0.5);
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================ ANIMACIONES */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.34s; }
+
+/* ============================================================ RESPONSIVE */
+@media(max-width:768px) {
+  .nav-links { display: none; }
+  .search-input { width: 125px; }
+  .search-input:focus { width: 165px; }
+  .modal-body { padding: 1.25rem; }
+  .hero-stats { gap: 1.5rem; }
+}
+@media(max-width:480px) {
+  .modal-info-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 1.25rem; }
+}
+
+/* placeholder shimmer */
+.card-img-placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, var(--colonial-10) 25%, var(--paper) 50%, var(--colonial-10) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* sin resultados */
+.no-results { text-align: center; padding: 4rem 2rem; color: var(--ink-30); font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="nav-inner">
+    <div class="nav-logo-block">
+      <div class="nav-escudo">🏛</div>
+      <div class="nav-logo">
+        Patrimonio Morelos
+        <span>Museo Digital Interactivo</span>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#sitios">Sitios</a></li>
+        <li><a href="#estadisticas">Estadísticas</a></li>
+        <li><a href="#mapa">Mapa</a></li>
+      </ul>
+    </nav>
+    <div class="nav-controls">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" type="text" placeholder="Buscar sitio…">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO — imagen limpia, sin texto encima -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-scroll-cue">
+    <div class="scroll-line"></div>
+    <span>Desliza</span>
+  </div>
+</section>
+
+<!-- INTRO — texto debajo de la foto, sobre fondo colonial -->
+<section class="hero-intro">
+  <div class="hero-intro-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-badge">Estado de Morelos, México</span>
+      </div>
+      <h1 class="hero-title">
+        Historia Viva<br>
+        <span class="accent">del Paraíso</span>
+      </h1>
+      <p class="hero-subtitle">Haciendas coloniales, museos de arte y balnearios legendarios — un viaje por cinco siglos de patrimonio morelense.</p>
+      <div class="hero-actions">
+        <a href="#galeria" class="btn-primary">Ver Galería ↓</a>
+        <a href="#sitios" class="btn-outline">Explorar Sitios</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">16</span>
+        <span class="hero-stat-label">Sitios Históricos</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">500<span style="font-size:1rem;opacity:0.45">+</span></span>
+        <span class="hero-stat-label">Años de Historia</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">100<span style="font-size:1rem;opacity:0.45">+</span></span>
+        <span class="hero-stat-label">Fotografías</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ★ SEGUNDA SECCIÓN: COLLAGE FOTOGRÁFICO -->
+<section class="section collage-section" id="galeria">
+  <div class="section-inner">
+    <div class="section-head-row collage-intro reveal">
+      <div>
+        <div class="section-label">Archivo Visual</div>
+        <h2 class="section-title">Colección Fotográfica</h2>
+        <p class="section-desc">Imágenes del patrimonio morelense — haciendas, museos y balnearios en un mismo lugar.</p>
+      </div>
+    </div>
+    <!-- COLLAGE GRID PREVIEW -->
+    <div id="collageGrid" class="collage-grid"></div>
+    <!-- EXPANDED -->
+    <div class="collage-expanded" id="collageExpanded">
+      <div class="all-masonry" id="allMasonry"></div>
+    </div>
+    <!-- VER MÁS -->
+    <div class="ver-mas-wrap">
+      <button class="btn-ver-mas" id="btnVerMas">
+        <span id="verMasText">Ver más fotos</span>
+        <span class="arrow">▼</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="oxford-divider"></div>
+<section class="stats-section" id="estadisticas">
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="6">0</span>
+        <span class="stat-label">Haciendas Coloniales</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-num" data-target="5">0</span>
+        <span class="stat-label">Museos y Galerías</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-num" data-target="5">0</span>
+        <span class="stat-label">Balnearios Naturales</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-num" data-target="500">0</span>
+        <span class="stat-label"><span class="stat-unit">+</span> Años de Historia</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="oxford-divider"></div>
+
+<!-- SITIOS HISTÓRICOS -->
+<section class="section" id="sitios">
+  <div class="section-inner">
+    <div class="section-head-row reveal">
+      <div>
+        <div class="section-label">Patrimonio Cultural</div>
+        <h2 class="section-title">Sitios Históricos de Morelos</h2>
+        <p class="section-desc">Explora cada lugar, su historia, arquitectura y la colección fotográfica completa.</p>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="Haciendas">Haciendas</button>
+        <button class="filter-btn" data-filter="Museos">Museos</button>
+        <button class="filter-btn" data-filter="Balnearios">Balnearios</button>
+      </div>
+    </div>
+    <div id="cardsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none">No se encontraron sitios con ese criterio.</div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="section map-section" id="mapa">
+  <div class="section-inner">
+    <div class="section-head-row reveal">
+      <div>
+        <div class="section-label">Geografía Cultural</div>
+        <h2 class="section-title">Ubicación en Morelos</h2>
+        <p class="section-desc">Todos los sitios patrimoniales en el mapa del estado.</p>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-grid"></div>
+      <div style="position:relative;text-align:center">
+        <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:600;color:var(--oxford);margin-bottom:0.5rem">Estado de Morelos</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem">Centro del País · 4,879 km² · Capital: Cuernavaca</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center">
+          <div style="padding:0.35rem 0.85rem;border:1.5px solid var(--oxford);font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--oxford)">📍 Cuernavaca</div>
+          <div style="padding:0.35rem 0.85rem;border:1px solid var(--border);font-size:0.72rem;color:var(--text-mid)">📍 Temixco</div>
+          <div style="padding:0.35rem 0.85rem;border:1px solid var(--border);font-size:0.72rem;color:var(--text-mid)">📍 Tlaltizapán</div>
+          <div style="padding:0.35rem 0.85rem;border:1px solid var(--border);font-size:0.72rem;color:var(--text-mid)">📍 Tlaquiltenango</div>
+          <div style="padding:0.35rem 0.85rem;border:1px solid var(--border);font-size:0.72rem;color:var(--text-mid)">📍 Cuautla</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Patrimonio Morelos</div>
+    <div class="footer-copy">© 2025 · Museo Digital Interactivo · Estado de Morelos, México</div>
+    <div class="footer-links">
+      <a href="#hero">Inicio</a>
+      <a href="#galeria">Galería</a>
+      <a href="#sitios">Sitios</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="siteModal">
+  <div class="modal-header">
+    <div class="modal-title-block">
+      <div class="modal-site-name" id="modalSiteName">—</div>
+      <div class="modal-site-sub" id="modalSiteSub">—</div>
+    </div>
+    <button class="modal-close" id="modalClose">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<script src="images_data.js"></script>
+<script>
+// ============================================================
+// SITE DATA
+// ============================================================
+const SITE_DATA = {
+  Haciendas: {
+    icon: '🏛',
+    color: '#002147',
+    label: 'Haciendas Coloniales',
+    sites: {
+      'Hacienda de Cort\u00e9s': {
+        era: 'Siglo XVI', year: '1522 — Época Colonial', location: 'Tlaltizapán, Morelos',
+        importance: 'Patrimonio Nacional', tags: ['Colonial','Siglo XVI','Hernán Cortés','Azúcar'],
+        intro: 'La Hacienda de Cortés es uno de los monumentos históricos más importantes de México, construida por mandato del conquistador Hernán Cortés en el siglo XVI.',
+        content: {
+          historia:`<h3>Origen y Fundación</h3><p>Hernán Cortés mandó construir esta hacienda alrededor de 1522, apenas un año después de la caída de Tenochtitlán. Eligió el fértil valle de Tlaltizapán por sus condiciones climáticas ideales para el cultivo de la caña de azúcar, producto que transformaría la economía novohispana.</p><h3>El Imperio Azucarero</h3><p>Durante el siglo XVI, la hacienda se convirtió en el ingenio azucarero más importante de toda la Nueva España. Cortés introdujo la caña desde las Islas Canarias y estableció un sistema de producción que empleaba tanto a indígenas como a esclavos africanos. La producción era tal que el azúcar morelense llegó a exportarse a Europa.</p><h3>Arquitectura e Ingeniería</h3><p>La estructura original incluía el casco principal con muros de piedra de más de un metro de grosor, una capilla dedicada a San Miguel Arcángel, acueductos de construcción romana, trojes para almacenamiento y el ingenio con sus trapiches movidos por fuerza hidráulica.</p><h3>Restauración y Uso Actual</h3><p>Hoy funciona como hotel boutique y centro de eventos, preservando su arquitectura colonial. Fue declarada Monumento Histórico por el INAH.</p>`,
+          curiosidades:`<h3>Datos Fascinantes</h3><ul><li>Hernán Cortés personalmente supervisó su construcción durante sus visitas a la región.</li><li>Se estima que en su apogeo empleaba a más de 500 trabajadores permanentes.</li><li>Los muros del casco principal tienen entre 80 cm y 1.2 metros de grosor.</li><li>El acueducto original, hecho sin cemento, todavía está en pie después de 500 años.</li><li>La capilla conserva frescos originales del siglo XVI parcialmente restaurados.</li></ul>`,
+          timeline:[{year:'1522',text:'Hernán Cortés ordena la construcción del ingenio azucarero.'},{year:'1524',text:'Primera zafra de azúcar; la hacienda comienza operaciones completas.'},{year:'1547',text:'Muerte de Cortés; la propiedad pasa a sus herederos.'},{year:'1910',text:'La Revolución Mexicana devastó gran parte del complejo.'},{year:'2000s',text:'Apertura como hotel boutique y centro cultural.'}]
+        }
+      },
+      'Hacienda San Gabriel de las Palmas': {
+        era: 'Siglo XVI', year: '1529 — Época Colonial', location: 'Amacuzac, Morelos',
+        importance: 'Patrimonio de la Humanidad', tags: ['Colonial','Hotel','Piscina Natural','Jardines'],
+        intro: 'Fundada por los dominicos en 1529, este complejo renacentista es hoy un fascinante hotel que recibe huéspedes en habitaciones de 500 años de antigüedad.',
+        content: {
+          historia:`<h3>Fundación Dominica</h3><p>Fue fundada en 1529 por frailes dominicos como parte de su misión evangelizadora. El nombre proviene de las numerosas palmeras que rodean el manantial natural en el que se asentó el convento.</p><h3>La Piscina Sagrada</h3><p>El manantial que los frailes consideraban milagroso se convirtió en la piscina natural de la hacienda, rodeada de arcos coloniales. Este elemento arquitectónico único ha sobrevivido intacto durante casi cinco siglos.</p><h3>Arquitectura Renacentista</h3><p>El conjunto incluye la iglesia del siglo XVI con su retablo original, claustros de doble altura, jardines de trazado geométrico hispano-árabe y la torre del campanario.</p>`,
+          curiosidades:`<ul><li>Las aguas del manantial provienen de un sistema hídrico que nace en las faldas del Popocatépetl.</li><li>El convento original tenía capacidad para alojar a 80 frailes simultáneamente.</li><li>Benito Juárez se hospedó aquí durante uno de sus viajes por el estado.</li><li>La higuera del jardín central tiene más de 300 años de antigüedad.</li></ul>`,
+          timeline:[{year:'1529',text:'Frailes dominicos fundan el convento de San Gabriel.'},{year:'1560',text:'Construcción de la iglesia principal y los claustros.'},{year:'1867',text:'Benito Juárez visita la hacienda durante sus recorridos.'},{year:'1990s',text:'Restauración integral y apertura como hotel boutique.'}]
+        }
+      },
+      'Hotel Hacienda Vista Hermosa': {
+        era: 'Siglo XVI', year: '1529 — Colonial-Moderna', location: 'Tequesquitengo, Morelos',
+        importance: 'Historia y Turismo', tags: ['Colonial','Lago','Hotel','Arquitectura'],
+        intro: 'Testigo de uno de los fenómenos más singulares de México: el pueblo de San Juan Tequesquitengo está sumergido bajo el lago homónimo, y su campanario emerge del agua como recordatorio de la historia.',
+        content: {
+          historia:`<h3>La Hacienda y el Lago</h3><p>Fundada a principios del siglo XVI como parte del sistema de haciendas azucareras, Vista Hermosa debe su nombre a la espectacular panorámica del valle. En la década de 1950, las autoridades inundaron el valle para crear el lago de Tequesquitengo como reserva de agua.</p><h3>El Pueblo Sumergido</h3><p>El pueblo antiguo de San Juan quedó sepultado bajo las aguas, y hoy su campanario emerge del lago como un monumento involuntario a la memoria colectiva. Buzos y snorkelistas exploran los restos del pueblo sumergido.</p>`,
+          curiosidades:`<ul><li>En temporada seca se puede ver casi medio campanario emergiendo del agua.</li><li>Los pescadores dicen escuchar campanas cuando el viento sopla sobre el lago en ciertas horas.</li><li>La hacienda ha albergado rodajes de documentales para Discovery Channel.</li></ul>`,
+          timeline:[{year:'1529',text:'Fundación del complejo haciendero.'},{year:'1954',text:'Inundación artificial del valle; el pueblo de San Juan queda sumergido.'},{year:'1960',text:'Apertura del lago al turismo y los deportes acuáticos.'},{year:'1990',text:'Restauración de la hacienda y apertura como hotel.'}]
+        }
+      },
+      'Ex Hacienda de Temixco': {
+        era: 'Siglo XVII', year: '1650 — Colonial', location: 'Temixco, Morelos',
+        importance: 'Parque Acuático Histórico', tags: ['Colonial','Parque','Historia','Familias'],
+        intro: 'Fusiona cinco siglos de historia colonial con instalaciones modernas de ocio familiar. Sus manantiales naturales, que abastecían el ingenio azucarero del siglo XVII, hoy alimentan un popular parque acuático.',
+        content: {
+          historia:`<h3>El Ingenio Colonial</h3><p>Fundada a mediados del siglo XVII, la Hacienda de Temixco fue uno de los más importantes complejos productores de azúcar de la región. Aprovechaba el caudal de los manantiales locales para mover sus trapiches.</p><h3>Transformación Turística</h3><p>Tras la Revolución Mexicana y la reforma agraria, el casco fue preservado y sus manantiales aprovechados para crear uno de los primeros parques acuáticos de México.</p>`,
+          curiosidades:`<ul><li>Los manantiales que hoy llenan las albercas son los mismos que movían los trapiches coloniales.</li><li>El arco de acceso fue construido sin cemento, usando únicamente cal y piedra volcánica local.</li></ul>`,
+          timeline:[{year:'1650',text:'Fundación del ingenio azucarero de Temixco.'},{year:'1915',text:'Abandono durante la Revolución Mexicana.'},{year:'1950s',text:'Apertura del parque acuático aprovechando los manantiales.'}]
+        }
+      },
+      'Fiesta Americana Hacienda San Antonio El Puente Resort & Spa': {
+        era: 'Siglo XVII', year: '1680 — Colonial-Moderno', location: 'Xochitepec, Morelos',
+        importance: 'Lujo y Patrimonio', tags: ['Lujo','Colonial','Resort','Spa'],
+        intro: 'La perfecta fusión entre el esplendor colonial del siglo XVII y el lujo contemporáneo. Convertida en el exclusivo resort Fiesta Americana.',
+        content: {
+          historia:`<h3>Fundación y Auge</h3><p>Fundada en el siglo XVII por una familia española, alcanzó su máximo esplendor a finales del siglo XVIII produciendo azúcar, alcohol de caña y textiles de algodón.</p><h3>El Gran Rescate Arquitectónico</h3><p>A finales del siglo XX, la cadena hotelera Fiesta Americana realizó una de las restauraciones arquitectónicas más ambiciosas de México, respetando materiales originales.</p>`,
+          curiosidades:`<ul><li>La bóveda de la capilla original conserva pinturas al fresco del siglo XVIII.</li><li>El árbol de mango más antiguo del jardín tiene más de 200 años.</li><li>El spa ocupa lo que fueron los almacenes de azúcar del ingenio original.</li></ul>`,
+          timeline:[{year:'1680',text:'Fundación de la Hacienda San Antonio El Puente.'},{year:'1750',text:'Expansión del ingenio; producción en su máximo histórico.'},{year:'1995',text:'Inicio de la restauración por Grupo Fiesta Americana.'},{year:'2001',text:'Apertura oficial como resort de lujo.'}]
+        }
+      },
+      'Hacienda Amanalco S.A. de C.V': {
+        era: 'Siglo XVIII', year: '1750 — Neoclásico', location: 'Valle de Bravo / Morelos',
+        importance: 'Patrimonio Regional', tags: ['Neoclásico','Siglo XVIII','Naturaleza','Cultural'],
+        intro: 'Testimonio del neoclásico tardío en Morelos, construida durante el período de mayor bonanza económica de la Nueva España.',
+        content: {
+          historia:`<h3>El Período Borbónico</h3><p>Construida durante las reformas borbónicas, refleja la influencia neoclásica que llegó con los nuevos funcionarios ilustrados de la Corona española. Sus líneas son más sobrias que las barrocas haciendas del siglo anterior.</p>`,
+          curiosidades:`<ul><li>Su capilla es de las pocas en Morelos con retablo neoclásico original intacto.</li><li>El nombre "Amanalco" proviene del náhuatl y significa "lugar donde brota el agua".</li></ul>`,
+          timeline:[{year:'1750',text:'Construcción de la hacienda en estilo neoclásico.'},{year:'1920',text:'Reforma agraria; redistribución de las tierras.'},{year:'2010',text:'Restauración y conversión en espacio cultural.'}]
+        }
+      }
+    }
+  },
+  Museos: {
+    icon: '🎨', color: '#00306A', label: 'Museos y Galerías',
+    sites: {
+      'Museo Cassa Gaia': {
+        era: 'Contemporáneo', year: 'S. XX — Activo', location: 'Cuernavaca, Morelos',
+        importance: 'Arte y Memoria', tags: ['Arte','Cantinflas','Contemporáneo','Memoria'],
+        intro: 'Espacio cultural único en Cuernavaca que combina arte contemporáneo con la memoria histórica de Mario Moreno "Cantinflas".',
+        content: {
+          historia:`<h3>El Legado de Cantinflas</h3><p>Mario Moreno Reyes, conocido como "Cantinflas", eligió Cuernavaca como su ciudad de retiro. La ciudad, llamada "la ciudad de la eterna primavera", enamoró al comediante quien pasó largas temporadas aquí.</p><h3>El Concepto Gaia</h3><p>El museo toma el nombre de "Gaia", la diosa griega de la Tierra, como filosofía: un espacio vivo que respira arte, historia y cultura.</p>`,
+          curiosidades:`<ul><li>Cantinflas visitó Cuernavaca en más de 200 ocasiones a lo largo de su vida.</li><li>La colección incluye fotografías inéditas del comediante en la ciudad.</li><li>"Cantinflas" fue reconocido por Charlie Chaplin como el mejor comediante del mundo.</li></ul>`,
+          timeline:[{year:'1911',text:'Nace Mario Moreno "Cantinflas" en la Ciudad de México.'},{year:'1940s',text:'Cantinflas visita Cuernavaca por primera vez.'},{year:'1993',text:'Muerte de Cantinflas en la Ciudad de México.'},{year:'2000s',text:'Apertura del Museo Casa Gaia en su honor.'}]
+        }
+      },
+      'Museo de Arte Sacro': {
+        era: 'Colonial-Moderno', year: 'S. XVI — Activo', location: 'Cuernavaca, Morelos',
+        importance: 'Patrimonio Religioso', tags: ['Arte Sacro','Colonial','Virreinal','Catedral'],
+        intro: 'Alberga una de las colecciones de arte religioso colonial más importantes del sur de México, en las instalaciones de la histórica Catedral de Cuernavaca.',
+        content: {
+          historia:`<h3>La Catedral Franciscana</h3><p>La Catedral de Cuernavaca, construida por franciscanos en 1529, es una de las iglesias más antiguas del continente americano. Su construcción utilizó materiales de templos prehispánicos demolidos.</p><h3>Los Murales de los Mártires de Japón</h3><p>En 1959 se descubrieron bajo capas de pintura extraordinarios murales del siglo XVII que representan el martirio de los 26 mártires de Nagasaki. Únicos en el mundo por su representación de un evento histórico japonés en territorio mexicano.</p>`,
+          curiosidades:`<ul><li>La catedral fue construida para ser también una fortaleza de defensa; sus muros tienen hasta 2 metros de espesor.</li><li>El órgano del siglo XVIII que se conserva es uno de los más antiguos del país en estado funcional.</li><li>Hernán Cortés donó personalmente uno de los retablos originales.</li></ul>`,
+          timeline:[{year:'1529',text:'Inicio de construcción de la Catedral franciscana.'},{year:'1617',text:'Creación de los murales del martirio en Japón.'},{year:'1959',text:'Descubrimiento de los murales bajo capas de pintura.'},{year:'1990s',text:'Apertura del Museo de Arte Sacro.'}]
+        }
+      },
+      'Museo de la Ciudad de Cuernavaca': {
+        era: 'Contemporáneo', year: 'S. XIX-XXI — Activo', location: 'Centro Histórico, Cuernavaca',
+        importance: 'Historia Urbana', tags: ['Historia','Ciudad','Identidad','Contemporáneo'],
+        intro: 'La memoria viva de la capital de Morelos, desde sus orígenes prehispánicos como Cuauhnáhuac hasta la metrópoli moderna.',
+        content: {
+          historia:`<h3>Cuauhnáhuac: El Origen</h3><p>Antes de ser Cuernavaca, la ciudad se llamaba Cuauhnáhuac —"junto a los árboles"— y era un importante centro tlahuica. Los aztecas conquistaron la región en el siglo XV.</p><h3>La Ciudad de la Eterna Primavera</h3><p>Alexander von Humboldt, quien visitó la ciudad en 1803, la llamó "la ciudad de la eterna primavera" por su clima excepcional. Esta característica atrajo a presidentes, artistas y turistas desde el siglo XIX.</p>`,
+          curiosidades:`<ul><li>El nombre "Cuernavaca" es una deformación española de "Cuauhnáhuac".</li><li>Malcolm Lowry escribió "Bajo el Volcán" inspirándose en Cuernavaca.</li><li>David Alfaro Siqueiros pintó un importante mural en la ciudad en los años 60.</li></ul>`,
+          timeline:[{year:'1200 a.C.',text:'Asentamiento tlahuica en el valle de Cuauhnáhuac.'},{year:'1521',text:'Llegada de los españoles; fundación de la ciudad colonial.'},{year:'1803',text:'Visita de Humboldt; bautiza la ciudad "la ciudad de la eterna primavera".'},{year:'1910',text:'Emiliano Zapata, nativo de Morelos, encabeza la Revolución.'}]
+        }
+      },
+      'Robert Brady Museum': {
+        era: 'Contemporáneo', year: '1994 — Activo', location: 'Centro Histórico, Cuernavaca',
+        importance: 'Arte Internacional', tags: ['Arte Internacional','Casa-Museo','Siglo XX','Coleccionismo'],
+        intro: 'Una de las casas-museo más sorprendentes de América Latina. El artista Robert Brady reunió más de 1,300 obras de todo el mundo en su espléndida mansión colonial.',
+        content: {
+          historia:`<h3>Robert Brady: El Gran Coleccionista</h3><p>Robert Brady (1928–1986) nació en Fort Dodge, Iowa. Llegó a México en los años 50 y quedó enamorado de Cuernavaca, donde adquirió la Casa de la Torre, anexa a la Catedral de la Asunción.</p><h3>La Casa como Obra Total</h3><p>Brady no concebía su colección como un museo convencional: cada habitación fue decorada con precisión absoluta. Colores intensos —azules cobalto, terracota— contrastan con las 1,300 piezas exhibidas de los cinco continentes.</p>`,
+          curiosidades:`<ul><li>La colección incluye dos pinturas originales de Frida Kahlo.</li><li>Brady fue amigo de Rudolf Nureyev, Mick Jagger y la Princesa Margarita de Inglaterra.</li><li>La piscina del jardín está rodeada de azulejos talavera del siglo XVII.</li><li>El museo conserva el estudio de Brady exactamente como él lo dejó el último día.</li></ul>`,
+          timeline:[{year:'1928',text:'Nace Robert Brady en Fort Dodge, Iowa, EUA.'},{year:'1960',text:'Adquiere la Casa de la Torre y comienza su colección.'},{year:'1986',text:'Muerte de Brady; dona su colección a Cuernavaca.'},{year:'1994',text:'Apertura oficial del Museo Robert Brady al público.'}]
+        }
+      },
+      'MMAPO Morelense Folk Art Museum': {
+        era: 'Contemporáneo', year: '2012 — Activo', location: 'Cuernavaca, Morelos',
+        importance: 'Arte Popular', tags: ['Arte Popular','Artesanías','Identidad','UNESCO'],
+        intro: 'El templo del arte popular y la artesanía del estado. Celebra la extraordinaria creatividad de los artesanos morelenses.',
+        content: {
+          historia:`<h3>La Misión del Arte Popular</h3><p>El MMAPO fue creado para preservar, difundir y promover el arte popular de Morelos, reconociendo en las artesanías portadores de identidad cultural y saberes ancestrales que se transmiten de generación en generación.</p><h3>Programa de Artesanos Vivos</h3><p>Uno de los programas más valorados es "Artesanos Vivos", donde maestros artesanos realizan demostraciones dentro del propio museo.</p>`,
+          curiosidades:`<ul><li>La colección incluye piezas declaradas Patrimonio Cultural Inmaterial por la UNESCO.</li><li>Alberga más de 2,000 piezas de arte popular de todo el estado.</li><li>Organiza anualmente la "Feria Nacional del Arte Popular de Morelos".</li></ul>`,
+          timeline:[{year:'2005',text:'Inicio de la construcción del edificio.'},{year:'2012',text:'Inauguración oficial del MMAPO.'},{year:'2015',text:'Primera edición de la Feria Nacional del Arte Popular.'}]
+        }
+      }
+    }
+  },
+  Balnearios: {
+    icon: '💧', color: '#2A5C3F', label: 'Balnearios y Parques Acuáticos',
+    sites: {
+      'Las Estacas': {
+        era: 'Natural-Moderno', year: '1946 — Activo', location: 'Tlaltizapán, Morelos',
+        importance: 'Paraíso Natural', tags: ['Río','Snorkel','Naturaleza','Ecoturismo'],
+        intro: 'Uno de los manantiales más puros de México. Sus aguas cristalinas emergen a una temperatura constante de 28°C con visibilidad de hasta 60 metros.',
+        content: {
+          historia:`<h3>El Manantial Milenario</h3><p>El río Estacas nace de un manantial de aguas cristalinas que emerge entre rocas volcánicas. El agua proviene de acuíferos recargados por el Popocatépetl. Con visibilidad de hasta 60 metros y temperatura constante de 28°C, es uno de los lugares de snorkel más espectaculares de México.</p>`,
+          curiosidades:`<ul><li>La visibilidad subacuática alcanza los 60 metros —comparable a bucear en el Caribe.</li><li>La temperatura del agua nunca varía más de 2°C durante todo el año.</li><li>El cineasta Luis Buñuel filmó escenas aquí.</li></ul>`,
+          timeline:[{year:'1946',text:'Primera apertura como balneario natural.'},{year:'1990s',text:'Apertura de programas de ecoturismo y snorkel guiado.'},{year:'2010',text:'Certificación ambiental; programa de conservación del río.'}]
+        }
+      },
+      'El Rollo Parque Acu\u00e1tico': {
+        era: 'Moderno', year: '1993 — Activo', location: 'Cuautla, Morelos',
+        importance: 'Turismo Familiar', tags: ['Parque Acuático','Albercas','Diversión','Cuautla'],
+        intro: 'El parque acuático más grande de México. Sus instalaciones de clase mundial han entretenido a millones de familias desde 1993.',
+        content: {
+          historia:`<h3>Un Sueño Acuático</h3><p>Inaugurado en 1993, El Rollo nació de la visión de crear el parque acuático más grande y moderno de México. Su ubicación en Cuautla, con el clima privilegiado de Morelos, permite operar casi todo el año.</p>`,
+          curiosidades:`<ul><li>Tiene capacidad para más de 15,000 visitantes simultáneos.</li><li>Su tobogán más largo recorre más de 120 metros a velocidades de hasta 80 km/h.</li><li>Ha recibido a más de 20 millones de visitantes desde su apertura.</li></ul>`,
+          timeline:[{year:'1991',text:'Inicio del proyecto y construcción.'},{year:'1993',text:'Inauguración oficial de El Rollo.'},{year:'2015',text:'Modernización y nuevas zonas temáticas.'}]
+        }
+      },
+      'AQUATIC PARK WATER EYE TEMIXCO': {
+        era: 'Contemporáneo', year: '2000s — Activo', location: 'Temixco, Morelos',
+        importance: 'Turismo Regional', tags: ['Parque','Agua','Temixco','Familiar'],
+        intro: 'Uno de los balnearios más modernos de la región, ofreciendo una experiencia acuática completa en el corazón del municipio de Temixco.',
+        content: {
+          historia:`<h3>Temixco: Ciudad del Agua</h3><p>Temixco ha sido históricamente conocida como la "Ciudad del Agua" por la abundancia de manantiales que brotan en su territorio, haciendo del municipio sede de múltiples balnearios.</p>`,
+          curiosidades:`<ul><li>Temixco tiene la mayor concentración de balnearios por kilómetro cuadrado de México.</li><li>Las aguas de sus manantiales tienen propiedades minerales beneficiosas para la salud.</li><li>El clima de Temixco permite operar el parque los 365 días del año.</li></ul>`,
+          timeline:[{year:'2000',text:'Apertura del parque acuático.'},{year:'2010',text:'Ampliación de instalaciones y nuevas atracciones.'}]
+        }
+      },
+      'Ex Hacienda de Temixco Waterpark': {
+        era: 'Colonial-Moderno', year: '1650/2000 — Activo', location: 'Temixco, Morelos',
+        importance: 'Historia y Diversión', tags: ['Hacienda','Waterpark','Historia','Manantiales'],
+        intro: 'Los mismos manantiales que hace cuatrocientos años movían los trapiches azucareros hoy alimentan las albercas de un moderno parque acuático.',
+        content: {
+          historia:`<h3>Del Trapiche a la Alberca</h3><p>El ingenio azucarero de la Ex Hacienda de Temixco aprovechaba el caudal de sus manantiales para mover la maquinaria del trapiche. Cuando la hacienda dejó de funcionar como unidad productiva, sus instalaciones fueron adaptadas para el turismo.</p>`,
+          curiosidades:`<ul><li>Los arcos de cantera del siglo XVII enmarcan las modernas albercas.</li><li>Los manantiales que abastecen el parque son los mismos del ingenio colonial.</li></ul>`,
+          timeline:[{year:'1650',text:'Fundación del ingenio colonial.'},{year:'1950',text:'Primera adaptación como balneario.'},{year:'2000',text:'Modernización y apertura como waterpark.'}]
+        }
+      },
+      'Para\u00edso Aventura Las Huertas': {
+        era: 'Natural-Moderno', year: '1985 — Activo', location: 'Morelos',
+        importance: 'Ecoturismo y Aventura', tags: ['Naturaleza','Aventura','Familias','Río'],
+        intro: 'Combina la exuberancia natural de los huertos tropicales de Morelos con instalaciones de aventura y ecoturismo.',
+        content: {
+          historia:`<h3>Los Huertos de Morelos</h3><p>La región fue históricamente territorio de cultivo intensivo de árboles frutales. Los huertos de mango, guayaba, aguacate y cítricos que rodeaban las haciendas coloniales dejaron una herencia de vegetación exuberante.</p>`,
+          curiosidades:`<ul><li>Algunos árboles frutales de los huertos tienen más de 100 años.</li><li>La biodiversidad del predio incluye más de 80 especies de aves.</li><li>Ofrece actividades de rapel, tirolesa y senderismo además de las acuáticas.</li></ul>`,
+          timeline:[{year:'1985',text:'Apertura como balneario eco-turístico.'},{year:'2000',text:'Incorporación de actividades de aventura.'},{year:'2015',text:'Certificación como destino de ecoturismo.'}]
+        }
+      }
+    }
+  }
+};
+
+// ============================================================
+// IMAGE MAP
+// ============================================================
+const imgMap = {};
+if(typeof IMAGES_DATA !== 'undefined'){
+  ['Haciendas','Museos','Balnearios'].forEach(cat => {
+    if(IMAGES_DATA[cat] && IMAGES_DATA[cat].sites){
+      Object.entries(IMAGES_DATA[cat].sites).forEach(([site, imgs]) => {
+        const decoded = site.replace(/#U([0-9A-Fa-f]{4})/g, (m,h) => String.fromCharCode(parseInt(h,16)));
+        imgMap[cat+'/'+decoded] = imgs;
+        if(decoded !== site) imgMap[cat+'/'+site] = imgs;
+      });
+    }
+  });
+  // Decode keys for Haciendas and Balnearios
+  Object.keys(IMAGES_DATA.Haciendas?.sites||{}).forEach(k => {
+    const d = k.replace(/#U([0-9A-Fa-f]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+    if(d!==k) imgMap['Haciendas/'+d]=IMAGES_DATA.Haciendas.sites[k];
+  });
+  Object.keys(IMAGES_DATA.Balnearios?.sites||{}).forEach(k => {
+    const d = k.replace(/#U([0-9A-Fa-f]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+    if(d!==k) imgMap['Balnearios/'+d]=IMAGES_DATA.Balnearios.sites[k];
+  });
+}
+
+const localFallbacks = {
+  'Museos/Robert Brady Museum': [
+    encodeURI('img/Museos/Robert Brady Museum/img1.webp'),
+    encodeURI('img/Museos/Robert Brady Museum/img2.webp'),
+    encodeURI('img/Museos/Robert Brady Museum/img3.webp'),
+    encodeURI('img/Museos/Robert Brady Museum/img4.webp'),
+    encodeURI('img/Museos/Robert Brady Museum/img5.webp'),
+  ]
+};
+
+function getImgs(cat, site){
+  const key = `${cat}/${site}`;
+  if(imgMap[key] && imgMap[key].length) return imgMap[key];
+  if(localFallbacks[key]) return localFallbacks[key];
+  return [];
+}
+
+// all images flat list
+const allImgsList = [];
+['Haciendas','Museos','Balnearios'].forEach(cat => {
+  Object.keys(SITE_DATA[cat].sites).forEach(site => {
+    getImgs(cat, site).forEach(src => allImgsList.push({src, cat, site}));
+  });
+});
+
+// ============================================================
+// ESTANDARTE
+// ============================================================
+function getEstandarteImg(cat){
+  const keyMap={Museos:'museos.png',Balnearios:'Balnearios.png',Haciendas:'haciendas.png'};
+  const key=keyMap[cat];
+  if(key && typeof IMAGES_DATA!=='undefined' && IMAGES_DATA[key]) return IMAGES_DATA[key];
+  return null;
+}
+
+// ============================================================
+// RENDER CARDS
+// ============================================================
+function renderCards(filter='all', search=''){
+  const grid = document.getElementById('cardsGrid');
+  const noRes = document.getElementById('noResults');
+  grid.innerHTML='';
+  let count=0;
+  ['Haciendas','Museos','Balnearios'].forEach(cat => {
+    if(filter!=='all' && filter!==cat) return;
+    const catData = SITE_DATA[cat];
+    const matching = Object.entries(catData.sites).filter(([site, data]) => {
+      if(search && !site.toLowerCase().includes(search.toLowerCase()) && !data.intro.toLowerCase().includes(search.toLowerCase())) return false;
+      return true;
+    });
+    if(!matching.length) return;
+
+    // Estandarte
+    const estandarteImg = getEstandarteImg(cat);
+    const divider = document.createElement('div');
+    divider.className='estandarte-divider reveal';
+    const catDescs = {
+      Haciendas: 'Monumentos coloniales del siglo XVI al XVIII',
+      Museos: 'Arte, memoria e identidad morelense',
+      Balnearios: 'Manantiales y parques naturales legendarios'
+    };
+    if(estandarteImg){
+      divider.innerHTML=`
+        <img class="estandarte-img" src="${estandarteImg}" alt="${cat}">
+        <div class="estandarte-cat-label">
+          <div class="cat-eyebrow">
+            <span class="cat-line"></span>
+            <span class="cat-sub">Patrimonio · ${cat}</span>
+          </div>
+          <div class="cat-title">${catData.label}</div>
+          <div class="cat-desc">${catDescs[cat] || ''}</div>
+        </div>`;
+    } else {
+      divider.innerHTML=`<div style="height:240px;background:var(--colonial);display:flex;align-items:center;justify-content:center">
+        <div class="estandarte-cat-label" style="position:static;transform:none;">
+          <div class="cat-eyebrow"><span class="cat-line"></span><span class="cat-sub">Patrimonio · ${cat}</span></div>
+          <div class="cat-title">${catData.label}</div>
+        </div>
+      </div>`;
+    }
+    grid.appendChild(divider);
+
+    const row = document.createElement('div');
+    row.className='cards-grid';
+    grid.appendChild(row);
+
+    matching.forEach(([site, data]) => {
+      const imgs = getImgs(cat, site);
+      const heroImg = imgs[0]||'';
+      const card = document.createElement('div');
+      card.className='site-card reveal';
+      card.dataset.cat=cat; card.dataset.site=site;
+      card.innerHTML=`
+        <div class="card-media">
+          ${heroImg?`<img class="card-img" src="${heroImg}" alt="${site}" loading="lazy">`:'<div class="card-img-placeholder"></div>'}
+          <div class="card-era">${data.era}</div>
+          ${imgs.length>1?`<div class="card-count">📷 ${imgs.length}</div>`:''}
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${catData.label}</div>
+          <h3 class="card-name">${site}</h3>
+        </div>
+        <div class="card-footer">
+          <div class="card-tags">${(data.tags||[]).slice(0,3).map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>
+          <button class="btn-more" data-cat="${cat}" data-site="${site}">Ver más →</button>
+        </div>`;
+      row.appendChild(card);
+      count++;
+    });
+  });
+  noRes.style.display=count===0?'block':'none';
+  initReveal();
+  bindCards();
+}
+
+// ============================================================
+// COLLAGE PREVIEW GRID (12 imágenes, layout especial)
+// ============================================================
+function renderCollageGrid(){
+  const container = document.getElementById('collageGrid');
+  if(!container) return;
+  container.innerHTML='';
+  const preview = allImgsList.slice(0, 12);
+  preview.forEach(({src, cat, site}, i) => {
+    const item = document.createElement('div');
+    item.className='c-item';
+    item.innerHTML=`<img src="${src}" alt="${site}" loading="lazy"><span class="c-badge">${SITE_DATA[cat]?.icon||''} ${cat}</span>`;
+    item.addEventListener('click', ()=>openLightbox(allImgsList.map(x=>x.src), i));
+    container.appendChild(item);
+  });
+}
+
+// ============================================================
+// ALL MASONRY
+// ============================================================
+function renderAllMasonry(){
+  const container = document.getElementById('allMasonry');
+  if(!container) return;
+  container.innerHTML='';
+  allImgsList.forEach(({src, cat, site}, i) => {
+    const item = document.createElement('div');
+    item.className='masonry-item';
+    item.innerHTML=`<img src="${src}" alt="${site}" loading="lazy"><span class="c-badge">${SITE_DATA[cat]?.icon||''}</span>`;
+    item.addEventListener('click', ()=>openLightbox(allImgsList.map(x=>x.src), i));
+    container.appendChild(item);
+  });
+}
+
+// ============================================================
+// VER MÁS TOGGLE
+// ============================================================
+function initVerMas(){
+  const btn = document.getElementById('btnVerMas');
+  const expanded = document.getElementById('collageExpanded');
+  const txt = document.getElementById('verMasText');
+  let open=false;
+  btn.addEventListener('click', ()=>{
+    open=!open;
+    expanded.style.display=open?'block':'none';
+    btn.classList.toggle('expanded',open);
+    txt.textContent=open?'Ver menos fotos':'Ver más fotos';
+    if(open) setTimeout(()=>expanded.scrollIntoView({behavior:'smooth',block:'start'}),100);
+    else document.getElementById('galeria').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(cat, site){
+  const data=SITE_DATA[cat]?.sites[site];
+  if(!data) return;
+  const imgs=getImgs(cat, site);
+  document.getElementById('modalSiteName').textContent=site;
+  document.getElementById('modalSiteSub').textContent=`${SITE_DATA[cat].label} · ${data.year} · ${data.location}`;
+  const body=document.getElementById('modalBody');
+  const tlHTML=(data.content.timeline||[]).map(t=>`<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">${t.year}</div><div class="timeline-text">${t.text}</div></div>`).join('');
+  body.innerHTML=`
+    <div class="modal-info-grid">
+      <div class="info-pill"><div class="info-pill-label">Época</div><div class="info-pill-value">${data.era}</div></div>
+      <div class="info-pill"><div class="info-pill-label">Período</div><div class="info-pill-value">${data.year}</div></div>
+      <div class="info-pill"><div class="info-pill-label">Ubicación</div><div class="info-pill-value">${data.location}</div></div>
+      <div class="info-pill"><div class="info-pill-label">Relevancia</div><div class="info-pill-value">${data.importance}</div></div>
+    </div>
+    <div class="modal-content-tabs">
+      <button class="content-tab active" data-tab="historia">Historia</button>
+      <button class="content-tab" data-tab="curiosidades">Curiosidades</button>
+      <button class="content-tab" data-tab="timeline">Línea del Tiempo</button>
+    </div>
+    <div class="tab-panel active" id="tab-historia"><div class="rich-text">${data.content.historia||''}</div></div>
+    <div class="tab-panel" id="tab-curiosidades"><div class="rich-text">${data.content.curiosidades||''}</div></div>
+    <div class="tab-panel" id="tab-timeline"><div class="timeline">${tlHTML}</div></div>
+    <div class="gallery-section">
+      <div class="gallery-title">Galería Fotográfica (${imgs.length} imágenes)</div>
+      <div class="masonry-grid">
+        ${imgs.map((src,i)=>`<div class="masonry-grid-item" data-idx="${i}"><img src="${src}" alt="${site}" loading="lazy"></div>`).join('')}
+      </div>
+    </div>`;
+  body.querySelectorAll('.content-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      body.querySelectorAll('.content-tab').forEach(b=>b.classList.remove('active'));
+      body.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    });
+  });
+  body.querySelectorAll('.masonry-grid-item').forEach(item=>{
+    item.addEventListener('click',()=>openLightbox(imgs, parseInt(item.dataset.idx)));
+  });
+  document.getElementById('siteModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+// ============================================================
+// LIGHTBOX
+// ============================================================
+let lbImgs=[], lbIdx=0;
+function openLightbox(imgs,idx){lbImgs=imgs;lbIdx=idx;updateLightbox();document.getElementById('lightbox').classList.add('open')}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
+function updateLightbox(){document.getElementById('lightboxImg').src=lbImgs[lbIdx];document.getElementById('lightboxCounter').textContent=`${lbIdx+1} / ${lbImgs.length}`}
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+document.getElementById('lightboxPrev').addEventListener('click',()=>{lbIdx=(lbIdx-1+lbImgs.length)%lbImgs.length;updateLightbox()});
+document.getElementById('lightboxNext').addEventListener('click',()=>{lbIdx=(lbIdx+1)%lbImgs.length;updateLightbox()});
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target===e.currentTarget)closeLightbox()});
+
+// MODAL CLOSE
+document.getElementById('modalClose').addEventListener('click',()=>{document.getElementById('siteModal').classList.remove('open');document.body.style.overflow=''});
+document.getElementById('siteModal').addEventListener('click',e=>{if(e.target===e.currentTarget){document.getElementById('siteModal').classList.remove('open');document.body.style.overflow=''}});
+
+// BIND CARDS
+function bindCards(){
+  document.querySelectorAll('.btn-more').forEach(btn=>{
+    btn.addEventListener('click',e=>{e.stopPropagation();openModal(btn.dataset.cat,btn.dataset.site)});
+  });
+  document.querySelectorAll('.site-card').forEach(card=>{
+    card.addEventListener('click',()=>openModal(card.dataset.cat,card.dataset.site));
+  });
+}
+
+// FILTER
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(btn.dataset.filter, document.getElementById('searchInput').value);
+  });
+});
+
+// SEARCH
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{
+    const active=document.querySelector('.filter-btn.active');
+    renderCards(active?.dataset.filter||'all',e.target.value);
+  },250);
+});
+
+// KEYBOARD
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeLightbox();document.getElementById('siteModal').classList.remove('open');document.body.style.overflow=''}
+  if(document.getElementById('lightbox').classList.contains('open')){
+    if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbImgs.length)%lbImgs.length;updateLightbox()}
+    if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbImgs.length;updateLightbox()}
+  }
+});
+
+// SCROLL PROGRESS
+window.addEventListener('scroll',()=>{
+  const winH=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('readingProgress').style.width=(window.scrollY/winH*100)+'%';
+});
+
+// HERO BG
+const heroBg=document.getElementById('heroBg');
+const coverImg=IMAGES_DATA?.['cover.png']||getImgs('Haciendas','Hacienda de Cortés')[0]||'';
+if(coverImg) heroBg.style.backgroundImage=`url(${coverImg})`;
+window.addEventListener('scroll',()=>{ if(heroBg) heroBg.style.transform=`translateY(${Math.min(window.scrollY*0.3, window.innerHeight*0.3)}px)`; });
+
+// COUNTER ANIMATION
+function animateCounter(el){
+  const target=parseInt(el.dataset.target);
+  let current=0;const step=target/60;
+  const timer=setInterval(()=>{
+    current=Math.min(current+step,target);
+    el.textContent=Math.round(current)+(target>=100?'+':'');
+    if(current>=target)clearInterval(timer);
+  },16);
+}
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(animateCounter);counterObs.unobserve(e.target)}});
+},{threshold:0.5});
+document.querySelectorAll('.stats-grid').forEach(el=>counterObs.observe(el));
+
+// REVEAL ON SCROLL
+let revealObs;
+function initReveal(){
+  if(revealObs) revealObs.disconnect();
+  revealObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}});
+  },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+}
+
+// INIT
+renderCollageGrid();
+renderAllMasonry();
+renderCards();
+initVerMas();
+initReveal();
+</script>
+</body>
+</html>
